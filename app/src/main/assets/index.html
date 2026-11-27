@@ -56,6 +56,7 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
 .ffly{display:none}#stage.night .ffly{display:inline}#stage.night .bfly{display:none}
 .particle.fallp{animation-name:fallp}
 .ring .clock{animation:wiggle .16s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.cb-open{display:none}.cupboard-open .cb-open{display:inline}.cupboard-open .cb-closed{display:none}
 .wd-open{display:none}.ward-open .wd-open{display:inline}.ward-open .wd-closed{display:none}
 #ward{position:absolute;left:0;top:0;width:1600px;height:900px;z-index:45000;background:rgba(46,42,79,.6);display:none;align-items:center;justify-content:center}
 #ward.on{display:flex}
@@ -112,7 +113,7 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
 .jack{animation:jack .5s ease-out;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes jack{0%{transform:scaleY(.1)}60%{transform:scaleY(1.2)}100%{transform:scaleY(1)}}
 
-#dark{position:absolute;left:0;top:0;width:1600px;height:790px;pointer-events:none;z-index:20000;transition:background .6s}
+#dark{position:absolute;left:0;top:0;width:1600px;height:790px;pointer-events:none;z-index:20000;transition:background 1.6s}
 #fx{position:absolute;left:0;top:0;width:1600px;height:790px;pointer-events:none;z-index:25000}
 .particle{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;animation:rise 1.1s ease-out forwards}
 @keyframes rise{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1;transform:translateY(-20px) scale(1)}100%{transform:translateY(-130px) scale(.9);opacity:0}}
@@ -126,13 +127,14 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
 .dragging .rb:not(.on){background:#6E66B3;transform:scale(1.06)}
 .rb.target{background:#3BA55C!important;color:#FFF;transform:scale(1.12)!important}
 .tb{position:absolute;top:18px;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.85);z-index:40000;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 0 rgba(46,42,79,.15)}
-#bHome{right:22px}#bSound{right:108px}
+#bHome{right:22px}#bSound{right:108px}#bNight{right:194px}
 #start{position:absolute;inset:0;z-index:50000;background:linear-gradient(#9FD4FF,#DDEBFF 60%,#FFF8EC);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #start h1{margin:0;font-size:96px;font-weight:700;color:#2E2A4F;letter-spacing:1px}
 #start p{margin:0;font-size:30px;color:#5A5478;font-weight:500}
 #play{margin-top:16px;width:190px;height:190px;border-radius:50%;border:0;background:#3BA55C;box-shadow:0 10px 0 #2A7D44;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 #crew{display:flex;align-items:flex-end;gap:0}
+#autoBtn{position:absolute;left:30px;bottom:24px;border:0;background:rgba(255,255,255,.7);border-radius:20px;padding:12px 22px;font:inherit;font-size:22px;color:#5A5478;cursor:pointer}
 #reset{position:absolute;right:30px;bottom:24px;border:0;background:rgba(255,255,255,.7);border-radius:20px;padding:12px 22px;font:inherit;font-size:22px;color:#5A5478;cursor:pointer}
 </style>
 </head>
@@ -144,6 +146,7 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
   <div id="fx"></div>
   <div id="bar"></div>
   <button class="tb" id="bSound" aria-label="Ton an oder aus"></button>
+  <button class="tb" id="bNight" aria-label="Tag oder Nacht"></button>
   <button class="tb" id="bHome" aria-label="Zum Startbildschirm"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 19 L20 7 L34 19 M10 16 V33 H30 V16" stroke="#2E2A4F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="23" width="6" height="10" fill="#2E2A4F"/></svg></button>
   <div id="ward" role="dialog" aria-label="Kleiderschrank"><div class="wcard"><div class="wtabs" id="wtabs"></div><div class="wgrid" id="wgrid"></div><button id="wclose" aria-label="Schrank schließen"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 10 L34 34 M34 10 L10 34" stroke="#FFF" stroke-width="7" stroke-linecap="round"/></svg></button></div></div>
   <div id="start">
@@ -151,6 +154,7 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
     <p>Das Puppenhaus mit Mama, Papa, Bello und Flocke</p>
     <div id="crew"></div>
     <button id="play" aria-label="Spielen"><svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><path d="M28 16 L74 45 L28 74 Z" fill="#FFF" stroke="#FFF" stroke-width="8" stroke-linejoin="round"/></svg></button>
+    <button id="autoBtn"></button>
     <button id="reset">Neu anfangen</button>
   </div>
 </div>
@@ -375,6 +379,7 @@ var ITEMS={
  carrot:'<path d="M40 28 L60 28 L52 94 Z" fill="#FF8C2E"/><path d="M44 44 L54 46 M45 60 L52 62 M47 76 L52 77" stroke="#E06A10" stroke-width="3" stroke-linecap="round"/><path d="M50 28 L38 6 M50 28 L50 2 M50 28 L62 6" stroke="#3BA55C" stroke-width="7" stroke-linecap="round"/>',
  cookie:'<circle cx="50" cy="58" r="36" fill="#D9A15A"/><circle cx="50" cy="58" r="36" fill="none" stroke="#B97E3A" stroke-width="4"/><circle cx="36" cy="46" r="5" fill="#5A3A1E"/><circle cx="60" cy="42" r="4" fill="#5A3A1E"/><circle cx="64" cy="66" r="5" fill="#5A3A1E"/><circle cx="40" cy="72" r="4" fill="#5A3A1E"/><circle cx="52" cy="58" r="3" fill="#5A3A1E"/>',
  banana:'<path d="M14 40 Q20 86 78 80 Q92 78 88 70 Q46 72 30 36 Z" fill="#FFD84A"/><path d="M14 40 L10 30 L20 32 Z" fill="#6B4E1F"/><path d="M30 36 Q44 64 86 70" stroke="#E6B800" stroke-width="3" fill="none"/>',
+ milk:'<rect x="26" y="34" width="48" height="58" rx="10" fill="#3D8BFD"/><path d="M74 46 Q92 48 90 64 Q88 78 74 76" stroke="#3D8BFD" stroke-width="8" fill="none"/><ellipse cx="50" cy="36" rx="24" ry="7" fill="#A0632B"/><path d="M38 66 L44 60 L50 66 L56 60 L62 66" stroke="#FFF" stroke-width="3" fill="none"/><path d="M42 26 Q38 16 44 8 M58 26 Q54 16 60 8" stroke="#C9D3DE" stroke-width="4" fill="none" stroke-linecap="round"/>',
  toast:'<path d="M20 90 L20 40 Q14 18 36 16 Q50 8 64 16 Q86 18 80 40 L80 90 Z" fill="#E2A65B"/><path d="M28 84 L28 42 Q24 26 40 24 Q50 18 60 24 Q76 26 72 42 L72 84 Z" fill="#F7D9A0"/>',
  car:'<ellipse cx="50" cy="94" rx="40" ry="5" fill="#000" opacity=".1"/><path d="M8 74 L12 54 Q16 46 26 46 L36 46 L46 30 Q50 26 58 26 L72 26 Q80 26 84 34 L90 50 Q97 54 95 66 L93 76 L8 76 Z" fill="#3D8BFD"/><path d="M50 45 L57 33 L70 33 Q76 33 78 39 L81 45 Z" fill="#DDEBFF"/><rect x="62" y="33" width="4" height="12" fill="#3D8BFD"/><circle cx="28" cy="80" r="12" fill="#2E2A4F"/><circle cx="28" cy="80" r="5" fill="#C9D3DE"/><circle cx="76" cy="80" r="12" fill="#2E2A4F"/><circle cx="76" cy="80" r="5" fill="#C9D3DE"/><circle cx="92" cy="58" r="4" fill="#FFC93C"/><rect x="40" y="56" width="14" height="5" rx="2" fill="#2F4FA2"/>',
  block:function(e){var c={A:'#E5533D',B:'#3D8BFD',C:'#3BA55C'}[e.label]||'#FFC93C';return '<rect x="12" y="14" width="76" height="80" rx="10" fill="'+c+'"/><rect x="20" y="22" width="60" height="64" rx="7" fill="#FFF" opacity=".22"/><text x="50" y="76" text-anchor="middle" font-family="Fredoka,Trebuchet MS,sans-serif" font-size="54" font-weight="700" fill="#FFF">'+e.label+'</text>';},
@@ -384,7 +389,7 @@ var ITEMS={
  wand:'<rect x="58" y="44" width="30" height="50" rx="8" fill="#FF6FA5"/><rect x="60" y="37" width="26" height="10" rx="4" fill="#8A4FE0"/><path d="M42 94 L28 32" stroke="#8A4FE0" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="20" r="13" fill="#BFEFFF" fill-opacity=".5" stroke="#8A4FE0" stroke-width="5"/>',
  top:'<path d="M50 94 L20 54 Q50 30 80 54 Z" fill="#FFC93C"/><path d="M20 54 Q50 30 80 54 Q50 66 20 54 Z" fill="#E5533D"/><path d="M27 64 Q50 76 73 64" stroke="#3D8BFD" stroke-width="6" fill="none"/><rect x="46" y="20" width="8" height="26" rx="4" fill="#8A4FE0"/>'
 };
-var FOODS=['apple','carrot','cookie','banana','toast'];
+var FOODS=['apple','carrot','cookie','banana','toast','milk'];
 function bfly(x,y,c,d){return '<g class="bfly" style="animation-delay:'+d+'s"><g transform="translate('+x+' '+y+')"><ellipse class="wing" cx="-10" cy="-5" rx="12" ry="9" fill="'+c+'"/><ellipse class="wing" cx="10" cy="-5" rx="12" ry="9" fill="'+c+'"/><rect x="-2" y="-14" width="4" height="20" rx="2" fill="#2E2A4F"/></g></g>';}
 
 /* ================= Zimmer ================= */
@@ -557,7 +562,21 @@ var ROOMS=[
   for(var x=340;x<=720;x+=38)s+='<line x1="'+x+'" y1="330" x2="'+x+'" y2="520" stroke="#D6EDE0" stroke-width="2"/>';
   for(var y=330;y<=520;y+=38)s+='<line x1="340" y1="'+y+'" x2="720" y2="'+y+'" stroke="#D6EDE0" stroke-width="2"/>';
   s+=tiles('#F3E3C3','#E8CFA0',45);
-  s+='<rect x="350" y="120" width="360" height="170" rx="12" fill="#FFC93C"/><line x1="530" y1="128" x2="530" y2="282" stroke="#F5A800" stroke-width="4"/><circle cx="512" cy="210" r="7" fill="#FFF"/><circle cx="548" cy="210" r="7" fill="#FFF"/>';
+  s+='<g data-act="cupboard" class="hot"><rect x="300" y="100" width="460" height="200" fill="#FFF" fill-opacity="0.001"/>';
+  s+='<g class="cb-closed"><rect x="350" y="120" width="360" height="170" rx="12" fill="#FFC93C"/><line x1="530" y1="128" x2="530" y2="282" stroke="#F5A800" stroke-width="4"/><circle cx="512" cy="210" r="7" fill="#FFF"/><circle cx="548" cy="210" r="7" fill="#FFF"/></g>';
+  s+='<g class="cb-open"><rect x="350" y="120" width="360" height="170" rx="12" fill="#F5A800"/><rect x="362" y="130" width="336" height="150" rx="6" fill="#FFF4D6"/><rect x="362" y="204" width="336" height="8" fill="#E5B85C"/>';
+  // obere Reihe: Teller, Tassen, Gläser, Keksdose
+  s+='<ellipse cx="404" cy="198" rx="30" ry="6" fill="#FFF" stroke="#C9D3DE" stroke-width="2"/><ellipse cx="404" cy="190" rx="30" ry="6" fill="#FFF" stroke="#C9D3DE" stroke-width="2"/><ellipse cx="404" cy="182" rx="30" ry="6" fill="#FFF" stroke="#C9D3DE" stroke-width="2"/><ellipse cx="404" cy="174" rx="30" ry="6" fill="#DDEBFF" stroke="#C9D3DE" stroke-width="2"/>';
+  s+='<rect x="452" y="170" width="28" height="32" rx="6" fill="#E5533D"/><path d="M480 178 Q492 180 490 190 Q488 198 480 196" stroke="#E5533D" stroke-width="5" fill="none"/><rect x="500" y="170" width="28" height="32" rx="6" fill="#3BA55C"/><path d="M528 178 Q540 180 538 190 Q536 198 528 196" stroke="#3BA55C" stroke-width="5" fill="none"/>';
+  s+='<path d="M554 156 L578 156 L575 202 L557 202 Z" fill="#DDF3FA" stroke="#9FD9E6" stroke-width="2"/><path d="M586 156 L610 156 L607 202 L589 202 Z" fill="#DDF3FA" stroke="#9FD9E6" stroke-width="2"/>';
+  s+='<g data-act="food:cookie" class="hot"><rect x="622" y="140" width="72" height="66" fill="#FFF" fill-opacity="0.001"/><rect x="630" y="160" width="56" height="42" rx="8" fill="#3D8BFD"/><ellipse cx="658" cy="160" rx="30" ry="9" fill="#2F6FDB"/><circle cx="658" cy="152" r="12" fill="#D9A15A"/><circle cx="654" cy="149" r="2.5" fill="#5A3A1E"/><circle cx="662" cy="155" r="2.5" fill="#5A3A1E"/><path d="M640 180 L676 180" stroke="#FFF" stroke-width="3" stroke-dasharray="4 4"/></g>';
+  // untere Reihe: Müsli, Honig, Salz & Pfeffer, Teekanne, Kakao
+  s+='<rect x="378" y="222" width="46" height="56" rx="4" fill="#FF8C2E"/><circle cx="401" cy="248" r="13" fill="#FFF"/><circle cx="401" cy="248" r="6" fill="#FFC93C"/>';
+  s+='<rect x="440" y="244" width="34" height="34" rx="8" fill="#FFC93C" opacity=".9"/><rect x="438" y="236" width="38" height="10" rx="4" fill="#B07A45"/><path d="M448 260 L466 260" stroke="#F5A800" stroke-width="4"/>';
+  s+='<path d="M492 278 L494 248 Q500 240 506 248 L508 278 Z" fill="#FFF" stroke="#C9D3DE" stroke-width="2"/><circle cx="500" cy="244" r="3" fill="#9AA6B5"/><path d="M518 278 L520 248 Q526 240 532 248 L534 278 Z" fill="#2E2A4F"/><circle cx="526" cy="244" r="3" fill="#9AA6B5"/>';
+  s+='<ellipse cx="584" cy="260" rx="28" ry="20" fill="#FF6FA5"/><path d="M556 256 Q540 246 544 236" stroke="#FF6FA5" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M610 252 Q624 256 622 270 Q618 278 608 272" stroke="#FF6FA5" stroke-width="5" fill="none"/><ellipse cx="584" cy="240" rx="16" ry="5" fill="#D84F88"/><circle cx="584" cy="234" r="5" fill="#D84F88"/><circle cx="574" cy="262" r="4" fill="#FFF"/><circle cx="592" cy="268" r="4" fill="#FFF"/>';
+  s+='<g data-act="food:milk" class="hot"><rect x="630" y="214" width="66" height="68" fill="#FFF" fill-opacity="0.001"/><rect x="640" y="236" width="34" height="42" rx="7" fill="#3D8BFD"/><path d="M674 244 Q688 246 686 258 Q684 268 674 266" stroke="#3D8BFD" stroke-width="5" fill="none"/><ellipse cx="657" cy="238" rx="17" ry="5" fill="#A0632B"/><path d="M650 228 Q646 220 652 214 M662 228 Q658 220 664 214" stroke="#C9D3DE" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  s+='<path d="M350 124 L314 112 L314 298 L350 286 Z" fill="#FFC93C"/><path d="M710 124 L746 112 L746 298 L710 286 Z" fill="#FFC93C"/><circle cx="330" cy="206" r="5" fill="#FFF"/><circle cx="730" cy="206" r="5" fill="#FFF"/></g></g>';
   s+=win(1370,130,190,190,'#3BA55C');
   // Kühlschrank
   s+='<g data-act="fridge" class="hot"><rect x="90" y="196" width="232" height="490" rx="22" fill="#F4F7FB" stroke="#C9D3DE" stroke-width="4"/>';
@@ -722,7 +741,7 @@ var ANCH={adult:{stand:[150,346],sit:[150,272],sleep:[150,330]},kid:{stand:[150,
           bunny:{stand:[150,240],sit:[150,240],hop:[160,244],sleep:[160,236]}};
 function defaultState(){
  return {v:2,room:'wohn',night:false,sound:true,
-  rs:{wohn:{lamp:false,tv:0,plant:0},kind:{lamp:false,box:false,mobile:false},kueche:{lamp:false,fridge:false,pot:false},bad:{lamp:false,tubFull:false},spiel:{lamp:false,music:false,paint:0},garten:{lamp:false,sand:0,flowers:0},eltern:{lamp:false,ward:false}},
+  rs:{wohn:{lamp:false,tv:0,plant:0},kind:{lamp:false,box:false,mobile:false},kueche:{lamp:false,fridge:false,pot:false,cupboard:false},bad:{lamp:false,tubFull:false},spiel:{lamp:false,music:false,paint:0},garten:{lamp:false,sand:0,flowers:0},eltern:{lamp:false,ward:false}},
   ents:[
    {id:'ben',room:'wohn',x:560,y:730,pose:'stand'},
    {id:'mia',room:'wohn',x:800,y:745,pose:'stand'},
@@ -750,6 +769,8 @@ if(S&&S.v===1)S.v=2;
 if(!S||S.v!==2||!S.ents||!S.rs)S=defaultState();
 (function(){var D=defaultState();Object.keys(D.rs).forEach(function(k){S.rs[k]=Object.assign({},D.rs[k],S.rs[k]||{});});D.ents.forEach(function(n){if(!S.ents.some(function(o){return o.id===n.id;}))S.ents.push(n);});S.outfit=Object.assign({},D.outfit,S.outfit||{});})();
 S.rs.kind.ward=false;S.rs.eltern.ward=false;
+if(S.auto===undefined)S.auto=true;
+if(!S.switchAt)S.switchAt=Date.now();
 S.ents.forEach(function(o){if(!o.spot)return;var r=ROOM[o.room],sp=null;if(r)r.spots.forEach(function(q){if(q.id===o.spot)sp=q;});if(sp){o.x=sp.x;o.y=sp.y;}else o.spot=null;});
 var saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem('puppenhaus-v1',JSON.stringify(S));}catch(e){}},300);}
@@ -793,6 +814,7 @@ var SFX={
  giggle:function(){[700,820,700,880].forEach(function(f,i){tone(f,0.08,'sine',0.14,0,i*0.08);});},
  tv:function(){tone(880,0.06,'square',0.05);tone(1320,0.08,'square',0.05,0,0.07);},
  bubble:function(){for(var i=0;i<4;i++)tone(300+Math.random()*300,0.08,'sine',0.12,700,i*0.12);},
+ gulp:function(){for(var i=0;i<3;i++)tone(260,0.12,'sine',0.22,180,i*0.18);},
  alarm:function(){for(var i=0;i<10;i++)tone(i%2?1400:1100,0.08,'square',0.08,0,i*0.12);},
  yum:function(){tone(400,0.15,'sine',0.18,600);tone(600,0.2,'sine',0.18,500,0.16);},
  xylo:function(i){var f=[523,587,659,698,784,880,988,1047][i]||523;tone(f,0.6,'sine',0.24);tone(f*2,0.2,'triangle',0.05);},
@@ -874,6 +896,7 @@ function renderRoomState(){
   if(st.pot)c+=' pot-on';
   if(st.box)c+=' box-open';
   if(st.mobile)c+=' mobile-on';
+  if(st.cupboard)c+=' cupboard-open';
   if(st.ward)c+=' ward-open';
   if(r.id==='spiel')c+=' paint-'+st.paint+(st.music?' music-on':'');
   if(r.id==='garten')c+=' sand-'+st.sand+' flow-'+st.flowers;
@@ -887,6 +910,8 @@ function renderRoomState(){
  if(S.night){
   darkEl.style.background=st.lamp?'radial-gradient(circle at '+r.lamp[0]+'px '+r.lamp[1]+'px, rgba(255,214,140,.22) 0px, rgba(16,22,64,.08) 260px, rgba(16,22,64,.38) 620px)':'rgba(16,22,64,.42)';
  }else darkEl.style.background='transparent';
+ document.getElementById('bNight').innerHTML=S.night?'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 6 A15 15 0 1 0 34 26 A12 12 0 1 1 26 6 Z" fill="#5A5478"/><circle cx="31" cy="10" r="2" fill="#FFC93C"/></svg>':'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#F5A800"/><path d="M20 4 V9 M20 31 V36 M4 20 H9 M31 20 H36 M8.7 8.7 L12.2 12.2 M27.8 27.8 L31.3 31.3 M8.7 31.3 L12.2 27.8 M27.8 12.2 L31.3 8.7" stroke="#F5A800" stroke-width="3.5" stroke-linecap="round"/></svg>';
+ document.getElementById('autoBtn').textContent='Tag & Nacht automatisch: '+(S.auto?'an':'aus');
  document.getElementById('bSound').innerHTML=S.sound?'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15 H13 L22 7 V33 L13 25 H6 Z" fill="#2E2A4F"/><path d="M27 13 Q32 20 27 27 M31 9 Q39 20 31 31" stroke="#2E2A4F" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>':'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15 H13 L22 7 V33 L13 25 H6 Z" fill="#2E2A4F"/><path d="M27 14 L37 26 M37 14 L27 26" stroke="#E5533D" stroke-width="3.5" stroke-linecap="round"/></svg>';
 }
 function renderAll(){renderRoomState();renderEnts();if(S.room==='spiel'&&S.rs.spiel.music)startMusic();}
@@ -1070,7 +1095,7 @@ function drop(e,p){
 function eat(who,food){
  S.ents=S.ents.filter(function(o){return o!==food;});
  var el=nodes[food.id];if(el)el.remove();delete nodes[food.id];
- SFX.chomp();setTimeout(SFX.yum,450);
+ if(food.kind==='milk')SFX.gulp();else SFX.chomp();setTimeout(SFX.yum,450);
  var t=TYPE[who.id];
  var txt=t==='adult'?'Mmmh, lecker!':t==='kid'?['Mmmh!','Lecker!','Danke!'][Math.floor(Math.random()*3)]:t==='dog'?'Wuff! Lecker!':(food.kind==='carrot'?'Möhre! Juhu!':'Mümmel!');
  say(who,txt);anim(who,'jump');fx(who.x,(parseFloat(nodes[who.id].style.top)||who.y-200)+40,'heart',food.kind==='carrot'&&t==='bunny'?6:3);
@@ -1118,7 +1143,8 @@ roomsEl.addEventListener('click',function(ev){
  var act=g.getAttribute('data-act'),st=S.rs[S.room],r=ROOM[S.room];
  var p=toStage(ev);
  if(act==='lamp'){st.lamp=!st.lamp;SFX.click();if(st.lamp)fx(r.lamp[0],r.lamp[1],'star',2);}
- else if(act==='window'){S.night=!S.night;SFX.magic();fx(p[0],p[1],'star',4);}
+ else if(act==='cupboard'){st.cupboard=!st.cupboard;st.cupboard?SFX.whoosh():SFX.click();}
+ else if(act==='window'){setNight(!S.night);fx(p[0],p[1],'star',4);return;}
  else if(act==='tv'){st.tv=(st.tv+1)%4;SFX.tv();if(st.tv)fx(1305,280,'note',2);}
  else if(act==='plant'){st.plant=(st.plant+1)%4;SFX.pop();fx(118,470,st.plant?'heart':'star',3);}
  else if(act==='fridge'){st.fridge=!st.fridge;SFX.whoosh();}
@@ -1136,7 +1162,7 @@ roomsEl.addEventListener('click',function(ev){
   S.ents.forEach(function(o){if(o.room!=='eltern'||TYPE[o.id]!=='adult'||o.pose!=='sleep')return;woke++;var el=nodes[o.id];o.spot=null;o.pose='stand';o.x=o.x<800?430:1170;o.y=o.x<800?728:744;
    if(el){el.innerHTML=entHTML(o,'stand');moveTo(o,'fall');}
    (function(o,d){setTimeout(function(){if(!nodes[o.id])return;anim(o,'jump');SFX.giggle();say(o,'Guten Morgen!');},700+d*300);})(o,woke);});
-  if(woke&&S.night)S.night=false;renderRoomState();save();return;}
+  if(woke&&S.night){S.night=false;S.switchAt=Date.now();}renderRoomState();save();return;}
  else if(act==='mobile'){st.mobile=!st.mobile;if(st.mobile){SFX.lullaby();fx(1250,150,'note',3);}else SFX.click();}
  else if(act.indexOf('xylo:')===0){SFX.xylo(+act.slice(5));bonk(g);fx(p[0],p[1]-40,'note',1);return;}
  else if(act==='drum'){SFX.drum();bonk(g.querySelector('.drumbody'));fx(580,560,'star',2);return;}
@@ -1213,6 +1239,18 @@ document.getElementById('reset').addEventListener('click',function(ev){
 });
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 window.PUPPENHAUS={state:function(){return S;}};
+var HALF_HOUR=30*60*1000;
+function setNight(v){S.night=v;S.switchAt=Date.now();SFX.magic();renderRoomState();save();}
+function autoDayNight(){
+ if(!S.auto){return;}
+ var n=Math.floor((Date.now()-S.switchAt)/HALF_HOUR);if(n<1)return;
+ S.switchAt+=n*HALF_HOUR;
+ if(n%2){S.night=!S.night;renderRoomState();if(startEl.style.display==='none')SFX.magic();}
+ save();
+}
+autoDayNight();setInterval(autoDayNight,15000);
+document.getElementById('bNight').addEventListener('click',function(){audio();setNight(!S.night);});
+document.getElementById('autoBtn').addEventListener('click',function(){audio();S.auto=!S.auto;S.switchAt=Date.now();SFX.click();renderRoomState();save();});
 renderAll();
 })();
 </script>

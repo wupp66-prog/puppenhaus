@@ -21,7 +21,8 @@ Android-Puppenhaus-App für Kinder ab 4–5 Jahren mit Ben, Mia, Mama, Papa, Hun
   - Papa: Alltag, Anzug, Koch, Sport, Schlafanzug
   - Mama: Alltag, Festkleid, Ärztin, Yoga, Nachthemd
 - **Kuscheln:** Ben oder Mia auf Mama oder Papa ziehen.
-- **Füttern:** Kühlschrank öffnen oder Toaster antippen, dann Essen auf eine Figur ziehen.
+- **Füttern:** Kühlschrank oder Hängeschrank öffnen oder Toaster antippen, dann Essen (auch Kekse und Kakao) auf eine Figur ziehen.
+- **Tag und Nacht:** wechselt automatisch alle 30 Minuten. Mit dem Sonne/Mond-Knopf oben, einem Fenster oder der Sonne im Garten jederzeit selbst umschalten. Die Automatik lässt sich auf dem Startbildschirm an- und ausschalten.
 - **Spielzeug geben:** Spielzeug auf eine Figur ziehen – sie reagiert (z. B. Knochen zu Bello, Seifenblasen zu Mia).
 - **Spielzeug:** Ball, Teddy, Ente, Auto (fährt), Bauklötze A/B/C (zum Turm stapeln), Kreisel, Luftballon (platzt), Knochen (Bello holt ihn), Gießkanne (Blumen wachsen), Seifenblasen.
 - **Zum Antippen:** Lampen, Fenster und Sonne (Tag/Nacht), Fernseher, Kuckucksuhr, Blume, Mobile, Spielkiste, Herd, Toaster, Waschbecken, Badewanne, Toilette, Xylophon, Trommel, Staffelei, Radio (alle tanzen!), Sandkasten.
