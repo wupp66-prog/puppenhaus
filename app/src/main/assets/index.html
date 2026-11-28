@@ -71,6 +71,9 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
 .ttile{border:0;border-radius:28px;background:#FFF;box-shadow:0 5px 0 #E8DCC6;padding:12px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:28px;font-weight:700;color:#2E2A4F;cursor:pointer;transition:transform .15s}
 .ttile:active{transform:scale(.96)}
 .ttile.here{opacity:.45;cursor:default;box-shadow:none}
+.ttile.locked{opacity:.55}
+.thint{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;color:#C43D2A}
+.thint.shake{animation:wiggle .4s ease-in-out}
 .tout{border:0;border-radius:30px;background:#FFC93C;font:inherit;font-size:28px;font-weight:700;color:#2E2A4F;padding:16px 34px;cursor:pointer;box-shadow:0 5px 0 #E0A800}
 #drive{position:absolute;left:0;top:0;width:1600px;height:900px;z-index:46000;display:none;overflow:hidden}
 #drive.on{display:block}
@@ -181,7 +184,7 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
   <button class="tb" id="bNight" aria-label="Tag oder Nacht"></button>
   <button class="tb" id="bHome" aria-label="Zum Startbildschirm"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 19 L20 7 L34 19 M10 16 V33 H30 V16" stroke="#2E2A4F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="23" width="6" height="10" fill="#2E2A4F"/></svg></button>
   <div id="ward" role="dialog" aria-label="Kleiderschrank"><div class="wcard"><div class="wtabs" id="wtabs"></div><div class="wgrid" id="wgrid"></div><button id="wclose" aria-label="Schrank schließen"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 10 L34 34 M34 10 L10 34" stroke="#FFF" stroke-width="7" stroke-linecap="round"/></svg></button></div></div>
-  <div id="travel" role="dialog" aria-label="Mit dem Auto fahren"><div class="tcard"><div id="tcar"></div><div class="tgrid" id="tgrid"></div><button id="tout" class="tout">Alle aussteigen</button><button id="tclose" aria-label="Schließen"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 10 L34 34 M34 10 L10 34" stroke="#FFF" stroke-width="7" stroke-linecap="round"/></svg></button></div></div>
+  <div id="travel" role="dialog" aria-label="Mit dem Auto fahren"><div class="tcard"><div id="tcar"></div><div id="thint" class="thint"></div><div class="tgrid" id="tgrid"></div><button id="tout" class="tout">Alle aussteigen</button><button id="tclose" aria-label="Schließen"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 10 L34 34 M34 10 L10 34" stroke="#FFF" stroke-width="7" stroke-linecap="round"/></svg></button></div></div>
   <div id="drive"></div>
   <div id="start">
     <h1>Ben &amp; Mia</h1>
@@ -1177,8 +1180,19 @@ function stackOn(e){
 }
 function headY(o){var el=nodes[o.id];return el?parseFloat(el.style.top)+40:o.y-200;}
 var GIFT={adult:{plaster:'Danke, Schatz!',book:'Ich lese euch vor!',letter:'Ein Brief für mich!',teddy:'Der ist aber süß!',ball:'Fang!',car:'Tolles Auto!',balloon:'Ein Ballon!',wand:'Blubb blubb!',duck:'Quak!',block:'Bauen wir zusammen?',bone:'Der ist für Bello!',top:'Dreh dich!'},kid:{plaster:'Schon besser!',book:'Lies mir vor!',letter:'Post für mich!',teddy:'Mein Teddy!',ball:'Fang den Ball!',car:'Brumm brumm!',balloon:'Ein Ballon!',wand:'Blubb blubb!',duck:'Quak quak!',block:'Wir bauen einen Turm!',bone:'Der ist für Bello!',top:'Dreh dich!'},dog:{bone:'Wuff! Mein Knochen!',ball:'Wuff wuff!',teddy:'Wuff?'}};
+var LETTERS=['Ein Brief von Oma! Sie hat euch lieb!','Eine Einladung zum Geburtstag!','Eine Postkarte vom Meer!','Ein Bild von Tante Anna!','Post vom Weihnachtsmann!'];
+function readLetter(who,letter){
+ var el=nodes[letter.id];
+ if(el){el.style.transition='opacity .6s, transform .6s';el.style.opacity='0';el.style.transform='scale(.3) translateY(-60px)';}
+ S.ents=S.ents.filter(function(o){return o!==letter;});
+ setTimeout(function(){if(el)el.remove();delete nodes[letter.id];},650);
+ SFX.giggle();anim(who,'jump');fx(who.x,headY(who),'heart',5);
+ say(who,LETTERS[Math.floor(Math.random()*LETTERS.length)]);
+ save();
+}
 function give(who,toy){
  var t=TYPE[who.id],r=ROOM[S.room];
+ if(toy.kind==='letter'&&(t==='kid'||t==='adult')&&who.pose!=='sleep'){readLetter(who,toy);return;}
  if(who.pose==='sleep'){SFX.snore();say(who,'Zzz …');}
  else if(t==='kid'||t==='adult'){SFX.giggle();say(who,GIFT[t][toy.kind]||(t==='adult'?'Danke, mein Schatz!':'Danke!'));anim(who,'jump');if(toy.kind==='wand'){SFX.bubble();fx(who.x,headY(who),'bubble',8);}else fx(who.x,headY(who),'heart',3);}
  else if(t==='dog'){SFX.bark();say(who,GIFT.dog[toy.kind]||'Wuff!');anim(who,'wiggle');fx(who.x,headY(who),'heart',toy.kind==='bone'?6:2);}
@@ -1439,10 +1453,15 @@ function openTravel(){
  if(driving)return;
  var riders=S.ents.filter(function(o){return o.room==='car';});
  document.getElementById('tcar').innerHTML=carSVG('c2');
+ var hasAdult=riders.some(function(o){return TYPE[o.id]==='adult';}),hint=document.getElementById('thint');
+ hint.style.display=hasAdult?'none':'';
+ hint.innerHTML='<svg width="70" height="56" viewBox="70 22 160 126" aria-hidden="true">'+artOf('mama','stand')+'</svg><svg width="70" height="56" viewBox="70 22 160 126" aria-hidden="true">'+artOf('papa','stand')+'</svg><span>Mama oder Papa muss mitfahren!</span>';
  var grid=document.getElementById('tgrid');grid.innerHTML='';
- DEST.forEach(function(d){var here=placeOf(d[0])===placeOf(S.carAt),b=document.createElement('button');b.className='ttile'+(here?' here':'');b.setAttribute('aria-label',here?d[1]+' (hier)':'Fahren zu: '+d[1]);
+ DEST.forEach(function(d){var here=placeOf(d[0])===placeOf(S.carAt),b=document.createElement('button');b.className='ttile'+(here?' here':(hasAdult?'':' locked'));b.setAttribute('aria-label',here?d[1]+' (hier)':'Fahren zu: '+d[1]);
   b.innerHTML='<svg width="200" height="140" viewBox="0 0 200 140" aria-hidden="true">'+DEST_ICONS[d[0]]+'</svg><span>'+(here?'Hier':d[1])+'</span>';
-  if(!here)b.addEventListener('click',function(){audio();travelEl.classList.remove('on');driveTo(d[0]);});
+  if(!here)b.addEventListener('click',function(){audio();
+   if(!hasAdult){hint.classList.remove('shake');void hint.offsetWidth;hint.classList.add('shake');tone(220,0.25,'square',0.08,160);var k=riders.filter(function(o){return TYPE[o.id]==='kid';})[0];speak(k?k.id:'mia','Mama oder Papa muss mitfahren!');return;}
+   travelEl.classList.remove('on');driveTo(d[0]);});
   grid.appendChild(b);});
  var out=document.getElementById('tout');out.style.display=riders.length?'':'none';
  travelEl.classList.add('on');SFX.door();

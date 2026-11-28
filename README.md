@@ -5,7 +5,7 @@ Android-Puppenhaus-App für Kinder ab 4–5 Jahren mit Ben, Mia, Mama, Papa, Hun
 ## Spielen
 
 - **Zuhause:** Wohnzimmer, Kinderzimmer, Elternzimmer, Küche, Badezimmer, Spielzimmer, Garten und „Vor dem Haus“ – unten antippen zum Wechseln.
-- **Auto fahren:** Vor dem Haus steht das Familienauto. Figuren aufs Auto ziehen = einsteigen (bis zu 6). Auto antippen und Ziel wählen: Schule, Arztpraxis, Restaurant oder Zuhause. Nach der Fahrt steigen alle aus.
+- **Auto fahren:** Vor dem Haus steht das Familienauto. Figuren aufs Auto ziehen = einsteigen (bis zu 6). Gefahren wird nur, wenn Mama oder Papa mit im Auto sitzt. Auto antippen und Ziel wählen: Schule, Arztpraxis, Restaurant oder Zuhause. Nach der Fahrt steigen alle aus.
   - Schule: Tafel (ABC, 1+1, Bild), Pausenglocke, Globus, Pulte, Lehrerpult, Buch
   - Arztpraxis: Wartestühle, Untersuchungsliege, Stethoskop (Herzschlag), Sehtest, Pflaster aus dem Medizinschrank
   - Restaurant: zwei Tische mit Stühlen, Klingel an der Theke bringt Pizza, Eis, Spaghetti oder Kuchen
@@ -25,6 +25,7 @@ Android-Puppenhaus-App für Kinder ab 4–5 Jahren mit Ben, Mia, Mama, Papa, Hun
   - Papa: Alltag, Anzug, Koch, Sport, Schlafanzug
   - Mama: Alltag, Festkleid, Ärztin, Yoga, Nachthemd
 - **Sprechen:** Die Figuren sagen laut, was in ihrer Sprechblase steht – jede mit eigener Stimmlage (Sprachausgabe des Handys). In den Einstellungen abschaltbar; ist der Ton aus, sprechen sie auch nicht.
+- **Post:** Briefkasten vor dem Haus antippen, Brief auf Ben, Mia, Mama oder Papa ziehen – die Figur liest ihn vor, danach ist der Brief weg.
 - **Kuscheln:** Ben oder Mia auf Mama oder Papa ziehen.
 - **Füttern:** Kühlschrank oder Hängeschrank öffnen oder Toaster antippen, dann Essen (auch Kekse und Kakao) auf eine Figur ziehen.
 - **Tag und Nacht:** wechselt automatisch (Standard alle 10 Minuten). Unter „Einstellungen“ auf dem Startbildschirm: Automatik an/aus und Dauer in 5-Minuten-Schritten (5–60 Minuten). Mit dem Sonne/Mond-Knopf oben jederzeit selbst umschalten.
