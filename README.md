@@ -4,7 +4,11 @@ Android-Puppenhaus-App für Kinder ab 4–5 Jahren mit Ben, Mia, Mama, Papa, Hun
 
 ## Spielen
 
-- **7 Zimmer:** Wohnzimmer, Kinderzimmer, Elternzimmer, Küche, Badezimmer, Spielzimmer und Garten – unten antippen zum Wechseln.
+- **Zuhause:** Wohnzimmer, Kinderzimmer, Elternzimmer, Küche, Badezimmer, Spielzimmer, Garten und „Vor dem Haus“ – unten antippen zum Wechseln.
+- **Auto fahren:** Vor dem Haus steht das Familienauto. Figuren aufs Auto ziehen = einsteigen (bis zu 6). Auto antippen und Ziel wählen: Schule, Arztpraxis, Restaurant oder Zuhause. Nach der Fahrt steigen alle aus.
+  - Schule: Tafel (ABC, 1+1, Bild), Pausenglocke, Globus, Pulte, Lehrerpult, Buch
+  - Arztpraxis: Wartestühle, Untersuchungsliege, Stethoskop (Herzschlag), Sehtest, Pflaster aus dem Medizinschrank
+  - Restaurant: zwei Tische mit Stühlen, Klingel an der Theke bringt Pizza, Eis, Spaghetti oder Kuchen
 - **Figuren ziehen:** Ben, Mia, Bello und Flocke mit dem Finger verschieben.
   - aufs Sofa, auf einen Hocker oder den Sitzsack → sitzen
   - ins Hochbett → schlafen, in die Badewanne → baden
@@ -22,7 +26,7 @@ Android-Puppenhaus-App für Kinder ab 4–5 Jahren mit Ben, Mia, Mama, Papa, Hun
   - Mama: Alltag, Festkleid, Ärztin, Yoga, Nachthemd
 - **Kuscheln:** Ben oder Mia auf Mama oder Papa ziehen.
 - **Füttern:** Kühlschrank oder Hängeschrank öffnen oder Toaster antippen, dann Essen (auch Kekse und Kakao) auf eine Figur ziehen.
-- **Tag und Nacht:** wechselt automatisch alle 30 Minuten. Mit dem Sonne/Mond-Knopf oben, einem Fenster oder der Sonne im Garten jederzeit selbst umschalten. Die Automatik lässt sich auf dem Startbildschirm an- und ausschalten.
+- **Tag und Nacht:** wechselt automatisch (Standard alle 10 Minuten). Unter „Einstellungen“ auf dem Startbildschirm: Automatik an/aus und Dauer in 5-Minuten-Schritten (5–60 Minuten). Mit dem Sonne/Mond-Knopf oben jederzeit selbst umschalten.
 - **Spielzeug geben:** Spielzeug auf eine Figur ziehen – sie reagiert (z. B. Knochen zu Bello, Seifenblasen zu Mia).
 - **Spielzeug:** Ball, Teddy, Ente, Auto (fährt), Bauklötze A/B/C (zum Turm stapeln), Kreisel, Luftballon (platzt), Knochen (Bello holt ihn), Gießkanne (Blumen wachsen), Seifenblasen.
 - **Zum Antippen:** Lampen, Fenster und Sonne (Tag/Nacht), Fernseher, Kuckucksuhr, Blume, Mobile, Spielkiste, Herd, Toaster, Waschbecken, Badewanne, Toilette, Xylophon, Trommel, Staffelei, Radio (alle tanzen!), Sandkasten.
