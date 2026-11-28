@@ -6,7 +6,10 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.view.View;
+import android.webkit.JavascriptInterface;
+import java.util.Locale;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
@@ -22,6 +25,24 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
 
     private WebView web;
+    private TextToSpeech tts;
+    private volatile boolean ttsReady = false;
+
+    /** Sprachausgabe für die Sprechblasen, aufrufbar aus dem Spiel als AndroidTTS.speak(...). */
+    private class SpeechBridge {
+        @JavascriptInterface
+        public void speak(String text, float pitch, float rate) {
+            if (!ttsReady || text == null) return;
+            tts.setPitch(Math.max(0.3f, Math.min(2.5f, pitch)));
+            tts.setSpeechRate(Math.max(0.5f, Math.min(1.6f, rate)));
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bubble");
+        }
+
+        @JavascriptInterface
+        public boolean ready() {
+            return ttsReady;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +78,16 @@ public class MainActivity extends Activity {
                 return !"file".equals(uri.getScheme());
             }
         });
+
+        tts = new TextToSpeech(this, status -> {
+            if (status != TextToSpeech.SUCCESS) return;
+            int r = tts.setLanguage(Locale.GERMAN);
+            if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                tts.setLanguage(Locale.getDefault());
+            }
+            ttsReady = true;
+        });
+        web.addJavascriptInterface(new SpeechBridge(), "AndroidTTS");
 
         setContentView(web);
         hideSystemBars();
@@ -95,6 +126,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (tts != null) tts.stop();
         web.onPause();
         super.onPause();
     }
@@ -113,6 +145,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (tts != null) tts.shutdown();
         if (web != null) web.destroy();
         super.onDestroy();
     }

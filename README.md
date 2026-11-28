@@ -24,6 +24,7 @@ Android-Puppenhaus-App für Kinder ab 4–5 Jahren mit Ben, Mia, Mama, Papa, Hun
 - **Kleiderschrank (Elternzimmer):** je 5 Outfits.
   - Papa: Alltag, Anzug, Koch, Sport, Schlafanzug
   - Mama: Alltag, Festkleid, Ärztin, Yoga, Nachthemd
+- **Sprechen:** Die Figuren sagen laut, was in ihrer Sprechblase steht – jede mit eigener Stimmlage (Sprachausgabe des Handys). In den Einstellungen abschaltbar; ist der Ton aus, sprechen sie auch nicht.
 - **Kuscheln:** Ben oder Mia auf Mama oder Papa ziehen.
 - **Füttern:** Kühlschrank oder Hängeschrank öffnen oder Toaster antippen, dann Essen (auch Kekse und Kakao) auf eine Figur ziehen.
 - **Tag und Nacht:** wechselt automatisch (Standard alle 10 Minuten). Unter „Einstellungen“ auf dem Startbildschirm: Automatik an/aus und Dauer in 5-Minuten-Schritten (5–60 Minuten). Mit dem Sonne/Mond-Knopf oben jederzeit selbst umschalten.

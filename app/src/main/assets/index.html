@@ -191,7 +191,7 @@ body{font-family:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-seri
     <button id="autoBtn"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><circle cx="13" cy="13" r="5" fill="none" stroke="#5A5478" stroke-width="3"/><path d="M13 2 V6 M13 20 V24 M2 13 H6 M20 13 H24 M5.2 5.2 L8 8 M18 18 L20.8 20.8 M5.2 20.8 L8 18 M18 8 L20.8 5.2" stroke="#5A5478" stroke-width="3" stroke-linecap="round"/></svg>Einstellungen</button>
     <button id="reset">Neu anfangen</button>
   </div>
-  <div id="settings" role="dialog" aria-label="Einstellungen"><div class="scard"><h2>Einstellungen</h2><div class="srow"><span>Tag &amp; Nacht automatisch</span><button id="sAuto" class="stog"></button></div><div class="srow"><span>Wechsel alle</span><div class="sstep"><button id="sMinus" aria-label="5 Minuten weniger">−</button><b id="sMin"></b><button id="sPlus" aria-label="5 Minuten mehr">+</button></div></div><div class="srow"><span>Jetzt ist es</span><button id="sNow" class="stog"></button></div><button id="sclose" aria-label="Einstellungen schließen"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 10 L34 34 M34 10 L10 34" stroke="#FFF" stroke-width="7" stroke-linecap="round"/></svg></button></div></div>
+  <div id="settings" role="dialog" aria-label="Einstellungen"><div class="scard"><h2>Einstellungen</h2><div class="srow"><span>Tag &amp; Nacht automatisch</span><button id="sAuto" class="stog"></button></div><div class="srow"><span>Wechsel alle</span><div class="sstep"><button id="sMinus" aria-label="5 Minuten weniger">−</button><b id="sMin"></b><button id="sPlus" aria-label="5 Minuten mehr">+</button></div></div><div class="srow"><span>Figuren sprechen</span><button id="sSpeak" class="stog"></button></div><div class="srow"><span>Jetzt ist es</span><button id="sNow" class="stog"></button></div><button id="sclose" aria-label="Einstellungen schließen"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 10 L34 34 M34 10 L10 34" stroke="#FFF" stroke-width="7" stroke-linecap="round"/></svg></button></div></div>
 </div>
 <script>
 (function(){
@@ -924,6 +924,7 @@ S.rs.kind.ward=false;S.rs.eltern.ward=false;
 if(S.auto===undefined)S.auto=true;
 if(!S.switchAt)S.switchAt=Date.now();
 if(!S.dayMin)S.dayMin=10;
+if(S.speech===undefined)S.speech=true;
 if(!S.carAt||!ROOM[S.carAt])S.carAt='haus';
 if(!ROOM[S.room])S.room='wohn';
 S.ents.forEach(function(o){if(!o.spot)return;var r=ROOM[o.room],sp=null;if(r)r.spots.forEach(function(q){if(q.id===o.spot)sp=q;});if(sp){o.x=sp.x;o.y=sp.y;}else o.spot=null;});
@@ -1102,8 +1103,19 @@ var FXART={
 };
 function fx(x,y,kind,n,cls){for(var i=0;i<(n||3);i++){(function(i){var p=document.createElement('div');p.className='particle'+(cls?' '+cls:'');p.style.left=(x+(Math.random()*80-40))+'px';p.style.top=(y+(Math.random()*30-15))+'px';p.style.animationDelay=(i*0.12)+'s';p.innerHTML=FXART[kind];fxEl.appendChild(p);setTimeout(function(){p.remove();},1500);})(i);}}
 var bubbles={};
+var VOICE={ben:[1.35,1.05],mia:[1.6,1.05],mama:[1.15,1.0],papa:[0.75,0.95],bello:[0.9,1.15],flocke:[1.9,1.15]};
+var deVoice=null;
+function pickVoice(){try{var v=window.speechSynthesis.getVoices();deVoice=v.filter(function(x){return /^de/i.test(x.lang);})[0]||null;}catch(_){}}
+try{if(window.speechSynthesis){pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice;}}catch(_){}
+function speak(id,text){
+ if(!S.sound||S.speech===false||!text||/^Zzz/.test(text))return;
+ var v=VOICE[id]||[1,1];
+ try{if(window.AndroidTTS){window.AndroidTTS.speak(text,v[0],v[1]);return;}}catch(_){}
+ try{if(window.speechSynthesis){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.pitch=Math.min(2,v[0]);u.rate=v[1];window.speechSynthesis.speak(u);}}catch(_){}
+}
 function say(e,text){
  var el=nodes[e.id];if(!el)return;
+ speak(e.id,text);
  if(bubbles[e.id])bubbles[e.id].remove();
  var b=document.createElement('div');b.className='bubble';b.textContent=text;
  var top=parseFloat(el.style.top)+(e.pose==='sleep'?40:6);
@@ -1513,13 +1525,14 @@ function autoDayNight(){
 autoDayNight();setInterval(autoDayNight,15000);
 document.getElementById('bNight').addEventListener('click',function(){audio();setNight(!S.night);});
 var setEl=document.getElementById('settings');
-function renderSettings(){var a=document.getElementById('sAuto');a.textContent=S.auto?'An':'Aus';a.classList.toggle('on',!!S.auto);document.getElementById('sMin').textContent=(S.dayMin||10)+' Minuten';var n=document.getElementById('sNow');n.textContent=S.night?'Nacht':'Tag';n.classList.toggle('on',!S.night);}
+function renderSettings(){var a=document.getElementById('sAuto');a.textContent=S.auto?'An':'Aus';a.classList.toggle('on',!!S.auto);document.getElementById('sMin').textContent=(S.dayMin||10)+' Minuten';var n=document.getElementById('sNow');n.textContent=S.night?'Nacht':'Tag';n.classList.toggle('on',!S.night);var sp=document.getElementById('sSpeak');sp.textContent=S.speech!==false?'An':'Aus';sp.classList.toggle('on',S.speech!==false);}
 document.getElementById('autoBtn').addEventListener('click',function(){audio();SFX.click();renderSettings();setEl.classList.add('on');});
 document.getElementById('sclose').addEventListener('click',function(){audio();SFX.click();setEl.classList.remove('on');});
 setEl.addEventListener('click',function(ev){if(ev.target===setEl){setEl.classList.remove('on');}});
 document.getElementById('sAuto').addEventListener('click',function(){audio();S.auto=!S.auto;S.switchAt=Date.now();SFX.click();renderSettings();save();});
 document.getElementById('sMinus').addEventListener('click',function(){audio();S.dayMin=Math.max(5,(S.dayMin||10)-5);S.switchAt=Date.now();SFX.click();renderSettings();save();});
 document.getElementById('sPlus').addEventListener('click',function(){audio();S.dayMin=Math.min(60,(S.dayMin||10)+5);S.switchAt=Date.now();SFX.click();renderSettings();save();});
+document.getElementById('sSpeak').addEventListener('click',function(){audio();S.speech=S.speech===false;SFX.click();renderSettings();save();if(S.speech)speak('mia','Hallo!');});
 document.getElementById('sNow').addEventListener('click',function(){audio();setNight(!S.night);});
 renderAll();
 })();
